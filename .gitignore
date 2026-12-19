@@ -17,6 +17,7 @@ coverage/
 
 # NuGet
 packages/
+*.lock.json
 
 # Local scratch files
 .scratch/
