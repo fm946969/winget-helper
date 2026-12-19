@@ -5,6 +5,13 @@ WingetHelper is an Avalonia desktop application for searching, queuing, and inst
 Current status: community-index/Store search and a sequential installation queue are
 available. Package details, upgrade management, and the settings UI are not yet implemented.
 
+## Installation
+
+Download `WingetHelper-Setup.exe` from the
+[GitHub Releases](https://github.com/fm946969/winget-helper/releases) page and run it.
+The installer is per-user and does not require administrator privileges. WingetHelper
+requires Windows x64 and WinGet with its official community source enabled.
+
 ## Search
 
 Community searches read the official SQLite index from the Windows-registered
@@ -56,3 +63,13 @@ dotnet restore WingetHelper.slnx
 dotnet build WingetHelper.slnx --no-restore
 dotnet test WingetHelper.slnx
 ```
+
+To build the self-contained installer locally, install Inno Setup 6 and run:
+
+```powershell
+.\publish.ps1 -Version 0.1.0
+```
+
+The setup executable is written to `artifacts\WingetHelper-Setup.exe`. Pushing a
+version tag such as `v0.1.0` runs the Windows release workflow, tests the solution,
+builds the installer, and attaches it to the GitHub release.
