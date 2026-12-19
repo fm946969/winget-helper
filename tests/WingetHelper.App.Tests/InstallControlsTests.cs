@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.Threading;
@@ -12,6 +13,61 @@ namespace WingetHelper.App.Tests;
 
 public class InstallControlsTests
 {
+    [AvaloniaFact]
+    public void SearchWebButtonOpensEncodedPackageSearchInBrowser()
+    {
+        Uri? opened = null;
+        InstallQueueViewModel queue = new(new FakeInstaller(), new MemoryRepository(), Path.GetTempPath());
+        InstallItemViewModel item = new(new("App & Tools", "Example.App+Tools", "1.0", "winget", null),
+            queue, uri => opened = uri);
+        MainViewModel model = new(new EmptyCatalog(), new CommunityIndexRefresh(new ListRunner()),
+            new InstalledPackagesService(new ListRunner()), queue);
+        model.Results.Add(item);
+        MainWindow window = new() { DataContext = model };
+        window.Show();
+        try
+        {
+            Dispatcher.UIThread.RunJobs();
+            ListBox results = window.FindControl<ListBox>("ResultsList")!;
+            Button searchWeb = Assert.Single(results.GetVisualDescendants().OfType<Button>(),
+                button => Equals(button.Content, "Search web"));
+
+            Assert.True(searchWeb.IsVisible);
+            searchWeb.Command!.Execute(null);
+
+            Assert.NotNull(opened);
+            Assert.Equal("https://www.bing.com/search?q=App%20%26%20Tools%20Example.App%2BTools",
+                opened.AbsoluteUri);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [Fact]
+    public void SearchWebReportsBrowserFailureWithoutChangingInstallationMessage()
+    {
+        int attempts = 0;
+        InstallQueueViewModel queue = new(new FakeInstaller(), new MemoryRepository(), Path.GetTempPath());
+        InstallItemViewModel item = new(new("Example", "Example.App", "1.0", "winget", null), queue,
+            _ =>
+            {
+                if (attempts++ == 0)
+                {
+                    throw new Win32Exception("Browser unavailable");
+                }
+            })
+        { Message = "Installation in progress" };
+
+        item.SearchWebCommand.Execute(null);
+
+        Assert.Contains("Browser unavailable", item.BrowserSearchError);
+        Assert.Equal("Installation in progress", item.Message);
+        item.SearchWebCommand.Execute(null);
+        Assert.Equal("", item.BrowserSearchError);
+    }
+
     [AvaloniaFact]
     public async Task InstallButtonBecomesProgressAndInstalledStatus()
     {

@@ -29,6 +29,9 @@ Select **Microsoft Store** to search that source via the WinGet CLI; Store searc
 require network access and parse CLI output. The index is not an offline copy of
 installer files or complete manifests, and installing packages still requires WinGet.
 
+Use **Search web** on a package to search Bing for its name and ID in your default
+browser. This sends the package name and ID to Bing.
+
 ## Install queue
 
 - Click **Install** on a result to queue it. Its button becomes queued/running status,
@@ -67,9 +70,9 @@ dotnet test WingetHelper.slnx
 To build the self-contained installer locally, install Inno Setup 6 and run:
 
 ```powershell
-.\publish.ps1 -Version 0.1.0
+.\publish.ps1 -Version 0.1.1
 ```
 
 The setup executable is written to `artifacts\WingetHelper-Setup.exe`. Pushing a
-version tag such as `v0.1.0` runs the Windows release workflow, tests the solution,
+version tag such as `v0.1.1` runs the Windows release workflow, tests the solution,
 builds the installer, and attaches it to the GitHub release.

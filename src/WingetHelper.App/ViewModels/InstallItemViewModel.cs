@@ -7,8 +7,10 @@ using System.ComponentModel;
 
 namespace WingetHelper.App.ViewModels;
 
-public partial class InstallItemViewModel(CatalogPackage package, InstallQueueViewModel queue) : ViewModelBase
+public partial class InstallItemViewModel(
+    CatalogPackage package, InstallQueueViewModel queue, Action<Uri>? openBrowser = null) : ViewModelBase
 {
+    private readonly Action<Uri> openBrowser = openBrowser ?? OpenInBrowser;
     public CatalogPackage Package { get; } = package;
     public string Name => Package.Name;
     public string Id => Package.Id;
@@ -22,6 +24,9 @@ public partial class InstallItemViewModel(CatalogPackage package, InstallQueueVi
 
     [ObservableProperty]
     public partial string Message { get; set; } = "";
+
+    [ObservableProperty]
+    public partial string BrowserSearchError { get; set; } = "";
 
     [ObservableProperty]
     public partial string InstalledText { get; set; } = "Installed status not checked";
@@ -53,6 +58,24 @@ public partial class InstallItemViewModel(CatalogPackage package, InstallQueueVi
 
     [RelayCommand(CanExecute = nameof(CanCancel))]
     private Task CancelAsync() => queue.CancelAsync(this);
+
+    [RelayCommand]
+    private void SearchWeb()
+    {
+        BrowserSearchError = "";
+        var uri = new Uri($"https://www.bing.com/search?q={Uri.EscapeDataString($"{Name} {Id}")}");
+        try
+        {
+            openBrowser(uri);
+        }
+        catch (Exception error) when (error is Win32Exception or InvalidOperationException)
+        {
+            BrowserSearchError = $"Could not open browser: {error.Message}";
+        }
+    }
+
+    private static void OpenInBrowser(Uri uri) =>
+        Process.Start(new ProcessStartInfo(uri.AbsoluteUri) { UseShellExecute = true });
 
     [RelayCommand]
     private void OpenLog()

@@ -16,6 +16,9 @@
                         <TextBlock Text="{Binding Source}" />
                     </StackPanel>
                     <TextBlock Text="{Binding InstalledText}" FontSize="11" />
+                    <Button Content="Search web" Command="{Binding SearchWebCommand}"
+                            ToolTip.Tip="Search for this package in your default browser" />
+                    <TextBlock Text="{Binding BrowserSearchError}" TextWrapping="Wrap" />
                 </StackPanel>
                 <StackPanel Grid.Column="1" Spacing="4" MinWidth="180" MaxWidth="350">
                     <TextBlock Text="{Binding State}" IsVisible="{Binding !CanInstall}" />
