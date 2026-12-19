@@ -1,8 +1,22 @@
+# Build output
+**/bin/
+**/obj/
+artifacts/
+
+# Visual Studio / VS Code
 .vs/
 .vscode/
-bin/
-obj/
-artifacts/
 *.user
 *.suo
-*.lock.json
+
+# Test and coverage output
+TestResults/
+*.trx
+*.coverage
+coverage/
+
+# NuGet
+packages/
+
+# Local scratch files
+.scratch/
