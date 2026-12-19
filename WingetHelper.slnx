@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WingetHelper.App/WingetHelper.App.csproj" />
+    <Project Path="src/WingetHelper.Core/WingetHelper.Core.csproj" />
+    <Project Path="src/WingetHelper.WinGet/WingetHelper.WinGet.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WingetHelper.Tests/WingetHelper.Tests.csproj" />
+    <Project Path="tests/WingetHelper.WinGet.Tests/WingetHelper.WinGet.Tests.csproj" />
+    <Project Path="tests/WingetHelper.App.Tests/WingetHelper.App.Tests.csproj" />
+  </Folder>
+</Solution>

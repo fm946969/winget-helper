@@ -1,0 +1,17 @@
+Name                   Id             Version Match
+----------------------------------------------------------------------------------------------------------------
+Microsoft Copilot      XP9CXNGPPJ97XX Unknown 
+Microsoft Teams        XP8BT8DW290MPQ Unknown 
+Microsoft PC Manager   9PM860492SZD   Unknown 
+Microsoft PowerToys    XP89DCGQ3K6VLD Unknown 
+Microsoft Clipchamp    9P1J8S7CCWWT   Unknown 
+Microsoft Defender     9P6PMZTM93LR   Unknown 
+Microsoft Edge Browser XPFFTQ037JWMHS Unknown 
+Microsoft Forms        9NHKF5NVCG00   Unknown 
+Microsoft News         9WZDNCRFHVFW   Unknown 
+MSN Money              9WZDNCRFHV4V   Unknown PackageFamilyName: Microsoft.BingFinance_8wekyb3d8bbwe
+XBOX                   9MV0B5HZVK9Z   Unknown PackageFamilyName: Microsoft.GamingApp_8wekyb3d8bbwe
+Visual Studio Code     XP9KHM4BK9FZ7Q Unknown UnknownMatchField: 
+PowerShell             9MZ1SNWT0N5D   Unknown PackageFamilyName: Microsoft.PowerShell_8wekyb3d8bbwe
+Power BI Desktop       9NTXR16HNW1T   Unknown PackageFamilyName: Microsoft.MicrosoftPowerBIDesktop_8wekyb3d8bbwe
+Windows Calculator     9WZDNCRFHVN5   Unknown PackageFamilyName: Microsoft.WindowsCalculator_8wekyb3d8bbwe
